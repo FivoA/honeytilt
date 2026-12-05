@@ -1469,6 +1469,77 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &244476478
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 244476480}
+  - component: {fileID: 244476479}
+  m_Layer: 4
+  m_Name: HoneySimulation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &244476479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244476478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09a344c29c221413e8ac485654d8e4d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoneySimulation
+  dropletCount: 500
+  material: {fileID: 2100000, guid: e16055399cbff4c248e3fe68b4649a34, type: 2}
+  dropletSize: 0.14
+  floorY: 0
+  moveSpeed: 25
+  moveAcceleration: 25
+  radius: 0.175
+  restDensity: 7
+  stiffness: 150
+  cohesion: 0.2
+  nearStiffness: 600
+  viscosity: 40
+  shear: 0.35
+  floorFriction: 0.7
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  pushRigidbodies: 1
+  dropletMass: 0.02
+  leaveTrail: 1
+  dropEvery: 0.5
+  clumpChance: 0.9
+  clumpMin: 3
+  clumpMax: 7
+  clumpTightness: 0.1
+  trailSpacing: 0.7
+  trailMaterial: {fileID: 0}
+--- !u!4 &244476480
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244476478}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.5012197, y: 0, z: -18.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 837883952}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &248135017
 GameObject:
   m_ObjectHideFlags: 0
@@ -5787,6 +5858,65 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &316772967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 316772969}
+  - component: {fileID: 316772968}
+  - component: {fileID: 316772970}
+  m_Layer: 0
+  m_Name: InputManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &316772968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316772967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975df206e6db84050b2a9cf4926a5ea5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleInput
+  honey: {fileID: 244476479}
+--- !u!4 &316772969
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316772967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -16.1079, y: -0, z: -9.69761}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &316772970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316772967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975df206e6db84050b2a9cf4926a5ea5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleInput
+  honey: {fileID: 1978662405}
 --- !u!1 &560383867
 GameObject:
   m_ObjectHideFlags: 0
@@ -5863,6 +5993,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 560383869}
+  - {fileID: 244476480}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &879963885
@@ -6022,6 +6153,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 193644460}
+  - {fileID: 1978662404}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1572876345
@@ -9175,6 +9307,77 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &1978662403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1978662404}
+  - component: {fileID: 1978662405}
+  m_Layer: 6
+  m_Name: HoneySimulation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1978662404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978662403}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 253.5, y: 0, z: -18.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1011783873}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1978662405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978662403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09a344c29c221413e8ac485654d8e4d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoneySimulation
+  dropletCount: 500
+  material: {fileID: 2100000, guid: e16055399cbff4c248e3fe68b4649a34, type: 2}
+  dropletSize: 0.14
+  floorY: 0
+  moveSpeed: 25
+  moveAcceleration: 25
+  radius: 0.175
+  restDensity: 7
+  stiffness: 150
+  cohesion: 0.2
+  nearStiffness: 600
+  viscosity: 40
+  shear: 0.35
+  floorFriction: 0.7
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  pushRigidbodies: 1
+  dropletMass: 0.02
+  leaveTrail: 1
+  dropEvery: 0.5
+  clumpChance: 0.9
+  clumpMin: 3
+  clumpMax: 7
+  clumpTightness: 0.1
+  trailSpacing: 0.7
+  trailMaterial: {fileID: 0}
 --- !u!1 &2041650761
 GameObject:
   m_ObjectHideFlags: 0
@@ -9245,7 +9448,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041650761}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &2041650764
 Camera:
   m_ObjectHideFlags: 0
@@ -9321,3 +9524,4 @@ SceneRoots:
   - {fileID: 879963887}
   - {fileID: 837883952}
   - {fileID: 1011783873}
+  - {fileID: 316772969}
