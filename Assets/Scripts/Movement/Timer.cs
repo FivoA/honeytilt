@@ -1,30 +1,30 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Timer : MonoBehaviour
 {
-    private Transform startPoint;
+    private Vector3 startPoint;
+    private float startTime;
     [SerializeField] private Transform endPoint;
     [SerializeField] private float gameDuration = 60f;
+    [SerializeField] private UnityEvent onMovementFinished;
 
     private void Start()
     {
-        startPoint = transform;
-        StartCoroutine(MoveBee());
+        startPoint = transform.position;
+        startTime = Time.time;
     }
 
-    private IEnumerator MoveBee()
+    private void Update()
     {
-        float timePassed = 0f;
-
-        while(timePassed < gameDuration)
+        float t = (Time.time - startTime) / gameDuration;
+        if(t >= 1f)
         {
-            float t = timePassed / gameDuration;
-            transform.position = Vector3.Lerp(startPoint.position, endPoint.position, t);
-            timePassed += Time.deltaTime;
-            yield return null;
+            transform.position = endPoint.position;
+            onMovementFinished?.Invoke();
+            Destroy(this);
         }
-
-        transform.position = endPoint.position;
+        transform.position = Vector3.Lerp(startPoint, endPoint.position, t);
     }
 }
