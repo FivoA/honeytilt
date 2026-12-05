@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -49,6 +50,12 @@ namespace NetworkController
                 Player1Tilt = Vector2.zero;
                 Player2Tilt = Vector2.zero;
             }
+        }
+
+        private void FixedUpdate()
+        {
+            print(Player1Tilt + " player 1 tilt");
+            print(Player2Tilt + " player 2 tilt");
         }
     }
 }

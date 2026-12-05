@@ -16,6 +16,7 @@ wss.on('connection', (ws) => {
 
         // Controller-Pakete (P1 / P2) direkt an Unity weiterleiten
         if (unityClient && unityClient.readyState === ws.OPEN) {
+            console.log(text)
             unityClient.send(text);
         }
     });
