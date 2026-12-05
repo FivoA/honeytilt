@@ -1635,77 +1635,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1 &244476478
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 244476480}
-  - component: {fileID: 244476479}
-  m_Layer: 4
-  m_Name: HoneySimulation
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &244476479
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 244476478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09a344c29c221413e8ac485654d8e4d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HoneySimulation
-  dropletCount: 500
-  material: {fileID: 2100000, guid: e16055399cbff4c248e3fe68b4649a34, type: 2}
-  dropletSize: 0.14
-  floorY: 0
-  moveSpeed: 25
-  moveAcceleration: 25
-  radius: 0.175
-  restDensity: 7
-  stiffness: 150
-  cohesion: 0.2
-  nearStiffness: 600
-  viscosity: 40
-  shear: 0.35
-  floorFriction: 0.7
-  collisionMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  pushRigidbodies: 1
-  dropletMass: 0.02
-  leaveTrail: 1
-  dropEvery: 0.5
-  clumpChance: 0.9
-  clumpMin: 3
-  clumpMax: 7
-  clumpTightness: 0.1
-  trailSpacing: 0.7
-  trailMaterial: {fileID: 0}
---- !u!4 &244476480
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 244476478}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.5, y: 0, z: -18.26}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 837883952}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &248135017
 GameObject:
   m_ObjectHideFlags: 0
@@ -6054,7 +5983,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 975df206e6db84050b2a9cf4926a5ea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleInput
-  honey: {fileID: 244476479}
+  honey: {fileID: 1952536517}
 --- !u!4 &316772969
 Transform:
   m_ObjectHideFlags: 0
@@ -6082,7 +6011,102 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 975df206e6db84050b2a9cf4926a5ea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleInput
-  honey: {fileID: 1978662405}
+  honey: {fileID: 332140094}
+--- !u!1 &332140093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 332140096}
+  - component: {fileID: 332140094}
+  - component: {fileID: 332140095}
+  m_Layer: 6
+  m_Name: HoneySimulation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &332140094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332140093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09a344c29c221413e8ac485654d8e4d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoneySimulation
+  dropletCount: 500
+  material: {fileID: 2100000, guid: e16055399cbff4c248e3fe68b4649a34, type: 2}
+  dropletSize: 0.105
+  floorY: 0
+  moveSpeed: 2
+  moveAcceleration: 5
+  radius: 0.175
+  restDensity: 7
+  stiffness: 150
+  cohesion: 0.2
+  nearStiffness: 600
+  viscosity: 40
+  shear: 0.35
+  floorFriction: 0.7
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 759
+  pushRigidbodies: 1
+  dropletMass: 0.02
+  leaveTrail: 1
+  dropEvery: 0.5
+  clumpChance: 0.9
+  clumpMin: 3
+  clumpMax: 7
+  clumpTightness: 0.1
+  trailSpacing: 0.7
+  trailMaterial: {fileID: -876546973899608171, guid: f9ca1d5f6a2c14d0db7b5636de8bc89f, type: 3}
+  renderLiveDroplets: 0
+  settleTime: 1.5
+  _controllerStateBuffer: {fileID: 1107294851}
+  playerId: 1
+  collisionRadius: 0.44
+--- !u!114 &332140095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332140093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b94c9ffa034eb45e99040672eb693b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoneySurface
+  surfaceMaterial: {fileID: -876546973899608171, guid: 8ed434db36980425e837043eab823ace, type: 3}
+  areaSize: 16
+  resolution: 256
+  blobRadius: 0.45
+  smoothing: 2
+  heightOffset: 0.07
+--- !u!4 &332140096
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332140093}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.5, y: 0, z: -18.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 837883952}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &560383867
 GameObject:
   m_ObjectHideFlags: 0
@@ -6325,8 +6349,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 560383869}
-  - {fileID: 244476480}
   - {fileID: 11512310}
+  - {fileID: 332140096}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &879963885
@@ -6487,7 +6511,7 @@ Transform:
   m_Children:
   - {fileID: 193644460}
   - {fileID: 680898397}
-  - {fileID: 1978662404}
+  - {fileID: 1952536519}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1069997511
@@ -6592,6 +6616,149 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1107294849
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1107294855}
+  - component: {fileID: 1107294854}
+  - component: {fileID: 1107294853}
+  - component: {fileID: 1107294852}
+  - component: {fileID: 1107294851}
+  - component: {fileID: 1107294850}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1107294850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107294849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f922b069ebb8cee1b66209282003430, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkController.WebSocketConnector
+  serverUrl: ws://31.70.91.191:8080
+  clientRoleMessage: '{"role":"unity"}'
+  reconnectDelaySeconds: 1.5
+  autoConnectOnStart: 1
+--- !u!114 &1107294851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107294849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b783ca21e91db09adaadfd990b64ee03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkController.ControllerStateBuffer
+  connector: {fileID: 1107294850}
+--- !u!65 &1107294852
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107294849}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1107294853
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107294849}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1107294854
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107294849}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1107294855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107294849}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 23.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1520978502
 GameObject:
   m_ObjectHideFlags: 0
@@ -9818,7 +9985,7 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &1978662403
+--- !u!1 &1952536516
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9826,8 +9993,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1978662404}
-  - component: {fileID: 1978662405}
+  - component: {fileID: 1952536519}
+  - component: {fileID: 1952536517}
+  - component: {fileID: 1952536518}
   m_Layer: 6
   m_Name: HoneySimulation
   m_TagString: Untagged
@@ -9835,28 +10003,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1978662404
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978662403}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 253.5, y: 0, z: -18.26}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1011783873}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1978662405
+--- !u!114 &1952536517
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978662403}
+  m_GameObject: {fileID: 1952536516}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 09a344c29c221413e8ac485654d8e4d1, type: 3}
@@ -9864,10 +10017,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoneySimulation
   dropletCount: 500
   material: {fileID: 2100000, guid: e16055399cbff4c248e3fe68b4649a34, type: 2}
-  dropletSize: 0.14
+  dropletSize: 0.105
   floorY: 0
-  moveSpeed: 25
-  moveAcceleration: 25
+  moveSpeed: 2
+  moveAcceleration: 5
   radius: 0.175
   restDensity: 7
   stiffness: 150
@@ -9878,7 +10031,7 @@ MonoBehaviour:
   floorFriction: 0.7
   collisionMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 119
   pushRigidbodies: 1
   dropletMass: 0.02
   leaveTrail: 1
@@ -9888,7 +10041,45 @@ MonoBehaviour:
   clumpMax: 7
   clumpTightness: 0.1
   trailSpacing: 0.7
-  trailMaterial: {fileID: 0}
+  trailMaterial: {fileID: -876546973899608171, guid: f9ca1d5f6a2c14d0db7b5636de8bc89f, type: 3}
+  renderLiveDroplets: 0
+  settleTime: 1.5
+  _controllerStateBuffer: {fileID: 1107294851}
+  playerId: 2
+  collisionRadius: 0.44
+--- !u!114 &1952536518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952536516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b94c9ffa034eb45e99040672eb693b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoneySurface
+  surfaceMaterial: {fileID: -876546973899608171, guid: 8ed434db36980425e837043eab823ace, type: 3}
+  areaSize: 16
+  resolution: 256
+  blobRadius: 0.45
+  smoothing: 2
+  heightOffset: 0.07
+--- !u!4 &1952536519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952536516}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 253.5, y: 0, z: -18.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1011783873}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2041650761
 GameObject:
   m_ObjectHideFlags: 0
@@ -10117,3 +10308,4 @@ SceneRoots:
   - {fileID: 316772969}
   - {fileID: 1069997515}
   - {fileID: 2044652122}
+  - {fileID: 1107294855}

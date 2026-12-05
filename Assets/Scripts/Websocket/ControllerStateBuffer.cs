@@ -52,9 +52,5 @@ namespace NetworkController
             }
         }
 
-        private void FixedUpdate()
-        {
-            
-        }
     }
 }

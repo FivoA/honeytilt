@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NetworkController;
 using UnityEngine;
 
 public class HoneySimulation : MonoBehaviour
@@ -42,6 +43,11 @@ public class HoneySimulation : MonoBehaviour
     
     [SerializeField] private float settleTime = 1.5f;
     
+    
+    [Header("Input")]
+    [SerializeField] private ControllerStateBuffer _controllerStateBuffer;
+    [SerializeField] private int playerId;
+    
     const float dt = 1f / 120f;
 
     Transform[] drops;
@@ -77,7 +83,8 @@ public class HoneySimulation : MonoBehaviour
     {
         if (Time.timeSinceLevelLoad < settleTime) { moveTarget = 0f; return; }
         
-        Vector3 dir = new Vector3(input.x, 0f, input.y);
+        Vector2 ip = playerId == 1 ? _controllerStateBuffer.Player1Tilt : _controllerStateBuffer.Player2Tilt;
+        Vector3 dir = new Vector3(ip.x, 0f, -ip.y);
         moveTarget = moveSpeed * Mathf.Clamp01(dir.magnitude);
         moveDir = dir.normalized;
     }
@@ -259,7 +266,6 @@ public class HoneySimulation : MonoBehaviour
             if (!Physics.ComputePenetration(probe, pos[i], Quaternion.identity,
                     c, c.transform.position, c.transform.rotation,
                     out Vector3 normal, out float depth)) continue;
-            
             pos[i] += normal * depth;
 
             // velocity relative to surface
