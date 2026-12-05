@@ -1,121 +1,145 @@
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
     user-select: none;
     -webkit-user-select: none;
 }
 
 html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    background: #111318;
-    color: #f4f6fb;
-    font-family: system-ui, -apple-system, sans-serif;
-    touch-action: none;
-    overscroll-behavior: none;
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #241509 url("assets/BackgroundWebsite.png") center / cover no-repeat;
+    font-family: "Lemonada", cursive, sans-serif;
+    color: #ffcfde;
 }
 
+/* Obere Leiste: P1 links, Connected mittig auf gleicher Höhe, P2 rechts */
 .top-bar {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 14px 4px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 14px 18px;
-    background: #1a1d24;
+    justify-content: space-between;
+    gap: 8px;
 }
 
-.player-switch button {
-    padding: 8px 16px;
-    margin-right: 6px;
-    border: 1px solid #333846;
-    background: #222630;
-    color: #aaa;
-    border-radius: 8px;
-    font-weight: 700;
+.player-switch {
+    display: contents;
 }
 
-.player-switch button.active {
-    background: #3b82f6;
-    color: #fff;
-    border-color: #3b82f6;
+.player-switch button[data-player="1"],
+.player-switch button[data-player="2"] {
+    position: relative;
+    overflow: visible;
+    width: 88px;
+    height: 78px;
+    flex-shrink: 0;
+    border: none;
+    color: transparent;
+    cursor: pointer;
+    transition: transform 0.12s ease;
 }
 
-.status {
-    font-size: 0.9rem;
-    font-weight: 600;
+.player-switch button[data-player="1"] {
+    order: 1;
+    background: url("assets/Player1_Button.png") center / contain no-repeat transparent;
 }
-.status.connected { color: #22c55e; }
-.status.disconnected { color: #ef4444; }
 
-.controller-area {
+#status {
+    order: 2;
     flex: 1;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.player-switch button[data-player="2"] {
+    order: 3;
+    background: url("assets/Player2_Button.png") center / contain no-repeat transparent;
+}
+
+.player-switch button:active {
+    transform: scale(0.95);
+}
+
+.player-switch button.active::after {
+    content: "";
+    position: absolute;
+    top: -25px;
+    right: -10px;
+    z-index: 6;
+    width: 130px;
+    height: 130px;
+    background: url("assets/ActivePlayer_Indicator.png") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* Hauptbereich */
+.controller-area {
+    position: relative;
+    width: 100%;
+    height: calc(100dvh - 94px);
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 4px 14px 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
-    padding: 16px;
+    justify-content: space-between;
 }
 
 .radar {
     position: relative;
-    width: 220px;
-    height: 220px;
+    margin: auto 0;
+    width: min(88vw, 380px);
+    height: min(88vw, 380px);
+    flex-shrink: 0;
     border-radius: 50%;
-    border: 2px solid #333846;
-    background: radial-gradient(circle, #1c2029 0%, #14171e 100%);
+    background: url("assets/TiltField.png") center / contain no-repeat;
+    mix-blend-mode: normal;
 }
 
-.crosshair-h, .crosshair-v {
+#dot {
     position: absolute;
-    background: #2c313d;
-}
-.crosshair-h { top: 50%; left: 0; right: 0; height: 1px; }
-.crosshair-v { left: 50%; top: 0; bottom: 0; width: 1px; }
-
-.dot {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #3b82f6;
-    top: 50%;
     left: 50%;
+    top: 50%;
+    z-index: 10;
+    width: 30px;
+    height: 30px;
+    background: url("assets/Crosshair.png") center / contain no-repeat;
+    mix-blend-mode: normal;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+    pointer-events: none;
+    will-change: transform;
 }
 
+#coords,
 .coords {
-    font-family: monospace;
-    font-size: 1rem;
-    color: #9ca3af;
+    display: none;
 }
 
-.btn-primary {
-    padding: 16px 24px;
-    font-size: 1rem;
-    font-weight: 700;
+/* Calibrate-Button höher und größer, komplett im Sichtfeld */
+#btn-calibrate {
+    width: min(92vw, 410px);
+    height: 126px;
+    flex-shrink: 0;
     border: none;
-    border-radius: 12px;
-    background: #2563eb;
-    color: white;
+    background: url("assets/Calibrate_Button.png") center / contain no-repeat transparent;
+    color: transparent;
+    cursor: pointer;
+    transition: transform 0.12s ease;
 }
 
-.action-bar {
-    padding: 16px;
-}
-
-.btn-action {
-    width: 100%;
-    padding: 22px;
-    font-size: 1.2rem;
-    font-weight: 800;
-    border: none;
-    border-radius: 14px;
-    background: #f59e0b;
-    color: #111;
-}
-.btn-action:active {
-    background: #d97706;
+#btn-calibrate:active {
+    transform: scale(0.96);
 }
