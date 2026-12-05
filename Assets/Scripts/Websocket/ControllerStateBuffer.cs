@@ -54,8 +54,7 @@ namespace NetworkController
 
         private void FixedUpdate()
         {
-            print(Player1Tilt + " player 1 tilt");
-            print(Player2Tilt + " player 2 tilt");
+            
         }
     }
 }
