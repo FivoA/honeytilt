@@ -4,6 +4,7 @@ const wss = new WebSocketServer({ port: 8080 });
 let unityClient = null;
 
 wss.on('connection', (ws) => {
+    console.log('client connected');
     ws.on('message', (raw) => {
         const text = raw.toString();
 
