@@ -27,7 +27,7 @@ namespace NetworkController
     public class WebSocketConnector : MonoBehaviour
     {
         [Header("Verbindung")] [SerializeField]
-        private string serverUrl = "ws://localhost:8080";
+        private string serverUrl = "ws://31.70.91.191:8080";
 
         [SerializeField] private string clientRoleMessage = "{\"role\":\"unity\"}";
         [SerializeField] private float reconnectDelaySeconds = 1.5f;

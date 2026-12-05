@@ -371,7 +371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f922b069ebb8cee1b66209282003430, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkController.WebSocketConnector
-  serverUrl: ws://localhost:8080
+  serverUrl: ws://31.70.91.191:8080
   clientRoleMessage: '{"role":"unity"}'
   reconnectDelaySeconds: 1.5
   autoConnectOnStart: 1

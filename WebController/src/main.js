@@ -3,7 +3,7 @@ import { SensorManager } from './sensors.js';
 import { ControllerSocket } from './socket.js';
 
 // URL an deinen lokalen oder gehosteten WebSocket-Server anpassen
-const WS_URL = 'ws://131.159.222.59:8080';
+const WS_URL = "wss://31.70.91.191.sslip.io/ws";
 
 let playerId = 1;
 
