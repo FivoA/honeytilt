@@ -189,16 +189,24 @@ MonoBehaviour:
   radius: 0.175
   restDensity: 7
   stiffness: 150
-  cohesion: 0.17
+  cohesion: 0.2
   nearStiffness: 600
   viscosity: 40
   shear: 0.35
-  floorFriction: 0.8
+  floorFriction: 0.7
   collisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
   pushRigidbodies: 1
   dropletMass: 0.02
+  leaveTrail: 1
+  dropEvery: 0.5
+  clumpChance: 0.9
+  clumpMin: 3
+  clumpMax: 7
+  clumpTightness: 0.1
+  trailSpacing: 0.7
+  trailMaterial: {fileID: 0}
 --- !u!4 &596753371
 Transform:
   m_ObjectHideFlags: 0

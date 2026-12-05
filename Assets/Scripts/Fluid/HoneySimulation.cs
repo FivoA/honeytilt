@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class HoneySimulation : MonoBehaviour
@@ -28,6 +29,17 @@ public class HoneySimulation : MonoBehaviour
     public bool pushRigidbodies = true;
     public float dropletMass = 0.02f;
     
+    
+    [Header("Trail")]
+    [SerializeField] private bool leaveTrail = true;
+    [SerializeField] private float dropEvery = 1.5f;//meters traveled
+    [Range(0, 1)] [SerializeField] private float clumpChance = 0.9f;
+    [SerializeField] private int clumpMin = 2, clumpMax = 5;
+    [Range(0, 1)] [SerializeField] private float clumpTightness = 0.6f;
+    [SerializeField] private float trailSpacing = 0.4f;
+    [SerializeField] private Material trailMaterial;
+    
+    
     const float dt = 1f / 120f;
 
     Transform[] drops;
@@ -42,6 +54,19 @@ public class HoneySimulation : MonoBehaviour
     readonly Collider[] hits = new Collider[8];
     float CollisionRadius => dropletSize * 0.25f;
     
+    public float FloorHeight => floorY + dropletSize * 0.25f;
+    
+    int live;
+    public int LiveCount => live; // amount of honey still left
+    public int TrailCount => pos == null ? 0 : pos.Length - live; // honey lost to trail
+    float travelled; Vector3 lastCenter; bool hasLastCenter;
+    
+    readonly HashSet<Vector2Int> trailCells = new();
+    readonly Dictionary<int, int> rearmost = new();
+    readonly List<int> toPin = new();
+    readonly List<int> clump = new();
+    float nextDrop = -1f;
+    
     public void Move(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y);
@@ -52,11 +77,14 @@ public class HoneySimulation : MonoBehaviour
     void Start()
     {
         int n = dropletCount;
+        live = n;
+        
         drops = new Transform[n];
         pos = new Vector3[n]; prev = new Vector3[n]; vel = new Vector3[n]; velChange = new Vector3[n];
         density = new float[n]; nearDensity = new float[n];
 
         int honeyLayer = LayerMask.NameToLayer("Honey");
+        Physics.IgnoreLayerCollision(honeyLayer, honeyLayer);
         
         var probeGo = new GameObject("HoneyProbe") { layer = honeyLayer };
         probeGo.transform.position = new Vector3(0f, -10000f, 0f);
@@ -67,7 +95,7 @@ public class HoneySimulation : MonoBehaviour
         int side = Mathf.CeilToInt(Mathf.Pow(n, 1f / 3f));
         for (int i = 0; i < n; i++)
         {
-            Vector3 grid = new Vector3(i % side, (i / side) % side, i / (side * side)) * 0.08f;
+            Vector3 grid = new Vector3(i % side, (i / side) % side, i / (side * side)) * 0.17f;
             pos[i] = transform.position + grid + Random.insideUnitSphere * 0.01f;
 
             
@@ -90,10 +118,11 @@ public class HoneySimulation : MonoBehaviour
         timeBank = Mathf.Min(timeBank + Time.deltaTime, 4 * dt); // max 4 steps per frame
         while (timeBank >= dt)
         {
-            Step(); 
+            Step();
+            LayTrail();
             timeBank -= dt;
         }
-        for (int i = 0; i < drops.Length; i++)
+        for (int i = 0; i < live; i++)
         {
             drops[i].position = pos[i];
         }
@@ -101,7 +130,7 @@ public class HoneySimulation : MonoBehaviour
 
     void Step()
     {
-        int n = pos.Length;
+        int n = live;
 
         // 1. gravity + controls
         for (int i = 0; i < n; i++)
@@ -194,7 +223,7 @@ public class HoneySimulation : MonoBehaviour
         }
 
         // 5. floor and finally new vel
-        float floor = floorY + dropletSize * 0.25f;
+        float floor = FloorHeight;
         for (int i = 0; i < n; i++)
         {
             if (pos[i].y < floor)
@@ -239,5 +268,76 @@ public class HoneySimulation : MonoBehaviour
             // since velocity is computed after this function, this sets it indirectly
             prev[i] = pos[i] - newV * dt;
         }
+    }
+    
+        void LayTrail()
+    {
+        if (!leaveTrail || moveTarget <= 0f || live == 0) { hasLastCenter = false; return; }
+ 
+        Vector3 center = Center();
+        if (hasLastCenter) { Vector3 d = center - lastCenter; d.y = 0f; travelled += d.magnitude; }
+        lastCenter = center; hasLastCenter = true;
+ 
+        if (nextDrop < 0f) nextDrop = dropEvery * Random.Range(0.5f, 1.5f);
+        if (travelled < nextDrop) return;
+        travelled = 0f;
+        nextDrop = dropEvery * Random.Range(0.5f, 1.5f);
+ 
+        // candidates: rearmost floor droplet in each lane across the blob
+        Vector3 side = new Vector3(-moveDir.z, 0f, moveDir.x);
+        float touch = FloorHeight + 0.03f;
+        rearmost.Clear();
+        for (int i = 0; i < live; i++)
+        {
+            if (pos[i].y > touch) continue;
+            int lane = Mathf.FloorToInt(Vector3.Dot(pos[i], side) / trailSpacing);
+            if (!rearmost.TryGetValue(lane, out int best) || Vector3.Dot(pos[i], moveDir) < Vector3.Dot(pos[best], moveDir))
+                rearmost[lane] = i;
+        }
+        if (rearmost.Count == 0) return;
+        toPin.Clear();
+        toPin.AddRange(rearmost.Values);
+        int seed = toPin[Random.Range(0, toPin.Count)];
+ 
+        var cell = new Vector2Int(Mathf.FloorToInt(pos[seed].x / trailSpacing), Mathf.FloorToInt(pos[seed].z / trailSpacing));
+        if (!trailCells.Add(cell)) return; //already drop here
+ 
+        // single droplet, or the seed plus its nearest floor neighbours
+        int size = Random.value < clumpChance ? Random.Range(clumpMin, clumpMax + 1) : 1;
+        Vector3 spot = pos[seed];
+        clump.Clear();
+        for (int i = 0; i < live; i++) if (pos[i].y <= touch) clump.Add(i);
+        clump.Sort((x, y) => (pos[x] - spot).sqrMagnitude.CompareTo((pos[y] - spot).sqrMagnitude));
+        if (clump.Count > size) clump.RemoveRange(size, clump.Count - size);
+ 
+        clump.Sort();
+        for (int k = clump.Count - 1; k >= 0; k--) Pin(clump[k], spot); // highest index first keeps the others valid
+        lastCenter = Center();
+    }
+ 
+    void Pin(int i, Vector3 spot)
+    {
+        live--;
+        Swap(i, live);
+        Vector3 p = Vector3.Lerp(pos[live], spot, clumpTightness);
+        Transform t = drops[live];
+        t.position = new Vector3(p.x, floorY + dropletSize * 0.1f, p.z);
+        t.localScale = new Vector3(dropletSize * 1.6f, dropletSize * 0.2f, dropletSize * 1.6f); // flat splat
+        if (trailMaterial) t.GetComponent<Renderer>().sharedMaterial = trailMaterial;
+    }
+ 
+    void Swap(int a, int b)
+    {
+        (pos[a], pos[b]) = (pos[b], pos[a]);
+        (prev[a], prev[b]) = (prev[b], prev[a]);
+        (vel[a], vel[b]) = (vel[b], vel[a]);
+        (drops[a], drops[b]) = (drops[b], drops[a]);
+    }
+ 
+    Vector3 Center()
+    {
+        Vector3 sum = Vector3.zero;
+        for (int i = 0; i < live; i++) sum += pos[i];
+        return sum / live;
     }
 }
