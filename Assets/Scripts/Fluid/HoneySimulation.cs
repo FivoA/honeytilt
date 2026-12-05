@@ -23,7 +23,7 @@ public class HoneySimulation : MonoBehaviour
     [SerializeField] private float viscosity = 40f;
     [Range(0, 1)] [SerializeField] private float shear = 0.35f;
     [Range(0, 1)] [SerializeField] private float floorFriction = 0.3f;
-
+    [Range(0, 1)] [SerializeField] private float wallFriction = 0.05f;
     
     [Header("Collisions")]
     public LayerMask collisionMask = ~0;
@@ -70,7 +70,12 @@ public class HoneySimulation : MonoBehaviour
     public Vector3[] Positions => pos;   // [0, LiveCount) = blob, the rest = trail
     public float FloorY => floorY;
     
-    public int TrailCount => pos == null ? 0 : pos.Length - live; // honey lost to trail
+    // COUNTING SCORE
+    int total; // droplets still in use (blob + trail); the rest are collected/gone
+    int collected;
+    public int CollectedCount => collected;
+    
+    public int TrailCount => total - live; // honey lost to trail
     float travelled; Vector3 lastCenter; bool hasLastCenter;
     
     readonly HashSet<Vector2Int> trailCells = new();
@@ -84,7 +89,10 @@ public class HoneySimulation : MonoBehaviour
         if (Time.timeSinceLevelLoad < settleTime) { moveTarget = 0f; return; }
         
         Vector2 ip = playerId == 1 ? _controllerStateBuffer.Player1Tilt : _controllerStateBuffer.Player2Tilt;
-        Vector3 dir = new Vector3(ip.x, 0f, -ip.y);
+        // TODO: CHANGE BACK TO TILT INPUT
+       // Vector3 dir = new Vector3(ip.x, 0f, -ip.y);
+        Vector3 dir = new Vector3(input.x, 0f, input.y);
+
         moveTarget = moveSpeed * Mathf.Clamp01(dir.magnitude);
         moveDir = dir.normalized;
     }
@@ -93,6 +101,7 @@ public class HoneySimulation : MonoBehaviour
     {
         int n = dropletCount;
         live = n;
+        total = n;
         
         drops = new Transform[n];
         pos = new Vector3[n]; prev = new Vector3[n]; vel = new Vector3[n]; velChange = new Vector3[n];
@@ -267,7 +276,7 @@ public class HoneySimulation : MonoBehaviour
                     c, c.transform.position, c.transform.rotation,
                     out Vector3 normal, out float depth)) continue;
             pos[i] += normal * depth;
-
+            
             // velocity relative to surface
             Rigidbody rb = c.attachedRigidbody;
             Vector3 surfaceVel = rb != null ? rb.GetPointVelocity(pos[i]) : Vector3.zero;
@@ -275,7 +284,8 @@ public class HoneySimulation : MonoBehaviour
             Vector3 rel = v - surfaceVel;
             float intoWall = Vector3.Dot(rel, normal);
             Vector3 slide = rel - intoWall * normal;
-            Vector3 newV = slide * (1f - floorFriction) + Mathf.Max(intoWall, 0f) * normal + surfaceVel;
+            float friction = normal.y > 0.6f ? floorFriction : wallFriction; // floor-like vs wall-like surface
+            Vector3 newV = slide * (1f - friction) + Mathf.Max(intoWall, 0f) * normal + surfaceVel;
 
             if (pushRigidbodies && rb != null && !rb.isKinematic)
                 rb.AddForceAtPosition((v - newV) * dropletMass, pos[i], ForceMode.Impulse);
@@ -352,6 +362,19 @@ public class HoneySimulation : MonoBehaviour
         (drops[a], drops[b]) = (drops[b], drops[a]);
     }
  
+    public bool Collect(Transform droplet)
+    {
+        for (int i = 0; i < live; i++)
+        {
+            if (drops[i] != droplet) continue;
+            live--;  Swap(i, live); 
+            total--; Swap(live, total);
+            drops[total].gameObject.SetActive(false);
+            collected++;
+            return true;
+        }
+        return false;
+    }
     Vector3 Center()
     {
         Vector3 sum = Vector3.zero;
