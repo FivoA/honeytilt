@@ -38,7 +38,9 @@ public class HoneySimulation : MonoBehaviour
     [Range(0, 1)] [SerializeField] private float clumpTightness = 0.6f;
     [SerializeField] private float trailSpacing = 0.4f;
     [SerializeField] private Material trailMaterial;
+    [SerializeField] private bool renderLiveDroplets = false;
     
+    [SerializeField] private float settleTime = 1.5f;
     
     const float dt = 1f / 120f;
 
@@ -52,12 +54,16 @@ public class HoneySimulation : MonoBehaviour
     // collision stuff
     SphereCollider probe;
     readonly Collider[] hits = new Collider[8];
-    float CollisionRadius => dropletSize * 0.25f;
+    [SerializeField] private float collisionRadius = 0.2f; 
+    float CollisionRadius => collisionRadius;
     
     public float FloorHeight => floorY + dropletSize * 0.25f;
     
     int live;
     public int LiveCount => live; // amount of honey still left
+    public Vector3[] Positions => pos;   // [0, LiveCount) = blob, the rest = trail
+    public float FloorY => floorY;
+    
     public int TrailCount => pos == null ? 0 : pos.Length - live; // honey lost to trail
     float travelled; Vector3 lastCenter; bool hasLastCenter;
     
@@ -69,6 +75,8 @@ public class HoneySimulation : MonoBehaviour
     
     public void Move(Vector2 input)
     {
+        if (Time.timeSinceLevelLoad < settleTime) { moveTarget = 0f; return; }
+        
         Vector3 dir = new Vector3(input.x, 0f, input.y);
         moveTarget = moveSpeed * Mathf.Clamp01(dir.magnitude);
         moveDir = dir.normalized;
@@ -109,6 +117,7 @@ public class HoneySimulation : MonoBehaviour
             
             go.transform.localScale = Vector3.one * dropletSize;
             if (material) go.GetComponent<Renderer>().sharedMaterial = material;
+            go.GetComponent<Renderer>().enabled = renderLiveDroplets; // TRIGGER IF WE WANT TO SEE ACTUAL PARTICLES
             drops[i] = go.transform;
         }
     }
@@ -323,7 +332,10 @@ public class HoneySimulation : MonoBehaviour
         Transform t = drops[live];
         t.position = new Vector3(p.x, floorY + dropletSize * 0.1f, p.z);
         t.localScale = new Vector3(dropletSize * 1.6f, dropletSize * 0.2f, dropletSize * 1.6f); // flat splat
-        if (trailMaterial) t.GetComponent<Renderer>().sharedMaterial = trailMaterial;
+        // render the splats
+        var rend = t.GetComponent<Renderer>();
+        rend.enabled = true;
+        if (trailMaterial) rend.sharedMaterial = trailMaterial;
     }
  
     void Swap(int a, int b)

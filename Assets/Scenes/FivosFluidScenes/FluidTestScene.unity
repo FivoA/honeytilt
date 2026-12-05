@@ -161,6 +161,7 @@ GameObject:
   m_Component:
   - component: {fileID: 596753371}
   - component: {fileID: 596753370}
+  - component: {fileID: 596753372}
   m_Layer: 6
   m_Name: HoneySimulation
   m_TagString: Untagged
@@ -196,7 +197,7 @@ MonoBehaviour:
   floorFriction: 0.7
   collisionMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 119
   pushRigidbodies: 1
   dropletMass: 0.02
   leaveTrail: 1
@@ -206,7 +207,9 @@ MonoBehaviour:
   clumpMax: 7
   clumpTightness: 0.1
   trailSpacing: 0.7
-  trailMaterial: {fileID: 0}
+  trailMaterial: {fileID: -876546973899608171, guid: f9ca1d5f6a2c14d0db7b5636de8bc89f, type: 3}
+  renderLiveDroplets: 0
+  collisionRadius: 0.44
 --- !u!4 &596753371
 Transform:
   m_ObjectHideFlags: 0
@@ -222,6 +225,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &596753372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596753369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b94c9ffa034eb45e99040672eb693b75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoneySurface
+  surfaceMaterial: {fileID: -876546973899608171, guid: 8ed434db36980425e837043eab823ace, type: 3}
+  areaSize: 16
+  resolution: 256
+  blobRadius: 0.45
+  smoothing: 2
+  heightOffset: 0.07
 --- !u!1 &701390688
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,7 +382,7 @@ GameObject:
   - component: {fileID: 1076376383}
   - component: {fileID: 1076376382}
   - component: {fileID: 1076376381}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GroundPlane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
