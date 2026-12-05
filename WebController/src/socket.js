@@ -19,6 +19,7 @@ export class ControllerSocket {
 
     sendState(payload) {
         if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+            console.log('sending', payload)
             this.ws.send(JSON.stringify(payload));
         }
     }
