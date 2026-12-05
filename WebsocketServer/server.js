@@ -20,6 +20,8 @@ wss.on('connection', (ws) => {
             console.log(text, " msg")
             unityClient.send(text);
         }
+
+        console.log("msg here but error somewhere " + text);
     });
 
     ws.on('close', () => {
