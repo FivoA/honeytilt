@@ -381,4 +381,13 @@ public class HoneySimulation : MonoBehaviour
         for (int i = 0; i < live; i++) sum += pos[i];
         return sum / live;
     }
+
+    public void ChangeSpeed(float minus)
+    {
+        this.moveSpeed -= minus;
+    }
+    public void ChangeAcceleration(float minus)
+    {
+        this.moveAcceleration += minus;
+    }
 }
