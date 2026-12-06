@@ -127,8 +127,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShittyTerrain
   honey: {fileID: 0}
-  decreaseSpeedBy: 0.01
-  decreaseAccelerationBy: 0.05
+  decreaseSpeedBy: 0.001
+  decreaseAccelerationBy: 0.005
 --- !u!1 &9078599537464573607
 GameObject:
   m_ObjectHideFlags: 0

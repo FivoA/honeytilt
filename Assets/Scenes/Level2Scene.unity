@@ -3104,6 +3104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d166011f5c2a341828f5dd8a1a29f10c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverButtons
+  _controllerStateBuffer: {fileID: 1107294851}
 --- !u!1001 &450771477
 PrefabInstance:
   m_ObjectHideFlags: 0
