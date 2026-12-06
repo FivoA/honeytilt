@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.375, y: 0.37500003, z: 1}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5258233887290724845}
@@ -83,8 +83,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: b364a8faac4a940d6b6a6416577f8f3c, type: 3}
-  m_Color: {r: 1, g: 0.4575472, b: 0.4575472, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 9e0ba16141e6e4f47819cac346d466ec, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -112,8 +112,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.0699832, y: 1.1925694, z: 0.4390198}
-  m_Center: {x: -0.05981064, y: 0.42679703, z: -0.013896393}
+  m_Size: {x: 3.0056505, y: 2.774268, z: 0.4390198}
+  m_Center: {x: -0.3250823, y: 0.5395396, z: -0.013896391}
 --- !u!114 &4743376403735294955
 MonoBehaviour:
   m_ObjectHideFlags: 0
