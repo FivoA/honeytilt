@@ -2518,8 +2518,8 @@ MonoBehaviour:
   material: {fileID: 2100000, guid: e16055399cbff4c248e3fe68b4649a34, type: 2}
   dropletSize: 0.105
   floorY: 0
-  moveSpeed: 2
-  moveAcceleration: 5
+  moveSpeed: 27
+  moveAcceleration: 37
   radius: 0.175
   restDensity: 7
   stiffness: 150
@@ -11992,8 +11992,8 @@ MonoBehaviour:
   material: {fileID: 2100000, guid: e16055399cbff4c248e3fe68b4649a34, type: 2}
   dropletSize: 0.105
   floorY: 0
-  moveSpeed: 2
-  moveAcceleration: 5
+  moveSpeed: 27
+  moveAcceleration: 37
   radius: 0.175
   restDensity: 7
   stiffness: 150
