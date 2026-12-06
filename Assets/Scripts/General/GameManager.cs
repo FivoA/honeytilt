@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -21,7 +22,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Sprite loseSprite;
     [SerializeField] private float blurFadeTime = 0.5f;
     [SerializeField] private bool freezeGameOnWin = true;
- 
+
+    private void Awake()
+    {
+        Time.timeScale = 1f;
+    }
+
     void Start()
     {
         if (winPanel) winPanel.SetActive(false);
