@@ -9,12 +9,24 @@
 }
 
 html, body {
+    position: relative;
     width: 100%;
     height: 100dvh;
     overflow: hidden;
-    background: #241509 url("assets/BackgroundWebsite.png") center / 140% auto no-repeat;
+    background-color: #241509;
     font-family: "Lemonada", cursive, sans-serif;
     color: #ffcfde;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("assets/BackgroundWebsite.png") center / cover no-repeat;
+    transform: scale(1.35);
+    transform-origin: center center;
+    pointer-events: none;
 }
 
 /* Obere Leiste: P1 links, Connected mittig auf gleicher Höhe, P2 rechts */
