@@ -49,7 +49,7 @@ setInterval(() => {
     const vec = tilt.getVector();
     const maxRadius = radarEl ? (radarEl.clientWidth * 0.42) : 115;
 
-    dotEl.style.transform = `translate(calc(-50% + ${vec.x * maxRadius}px), calc(-50% + ${vec.y * maxRadius}px))`;
+    dotEl.style.transform = `translate(calc(-66% + ${vec.x * maxRadius}px), calc(-66% + ${vec.y * maxRadius}px))`;
 
     socket.sendState({
         p: playerId,

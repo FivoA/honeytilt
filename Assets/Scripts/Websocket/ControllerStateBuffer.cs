@@ -52,5 +52,10 @@ namespace NetworkController
             }
         }
 
+        public void DisconnectControllers()
+        {
+            connector.SendText("{\"action\":\"closeControllers\"}");
+        }
+
     }
 }
