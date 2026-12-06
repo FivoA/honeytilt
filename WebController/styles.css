@@ -15,7 +15,7 @@ html, body {
     background-color: #241509;
     background-image: url("assets/BackgroundWebsite.png");
     background-position: center center;
-    background-size: auto 100dvh;
+    background-size: auto calc(100dvh * 1.25);
     background-repeat: no-repeat;
     font-family: "Lemonada", cursive, sans-serif;
     color: #ffcfde;
