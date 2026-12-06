@@ -6,6 +6,7 @@ const controllerClients = new Set();
 
 wss.on('connection', (ws) => {
     console.log('client connected');
+    controllerClients.add(ws);
     ws.on('message', (raw) => {
         const text = raw.toString();
 
