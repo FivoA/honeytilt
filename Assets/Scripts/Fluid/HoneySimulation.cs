@@ -89,9 +89,9 @@ public class HoneySimulation : MonoBehaviour
         if (Time.timeSinceLevelLoad < settleTime) { moveTarget = 0f; return; }
         
         Vector2 ip = playerId == 1 ? _controllerStateBuffer.Player1Tilt : _controllerStateBuffer.Player2Tilt;
-        // TODO: CHANGE BACK TO TILT INPUT
-       // Vector3 dir = new Vector3(ip.x, 0f, -ip.y);
-        Vector3 dir = new Vector3(input.x, 0f, input.y);
+        // TODO: CHANGE BACK TO WASD INPUT
+       Vector3 dir = new Vector3(ip.x, 0f, -ip.y);
+        //Vector3 dir = new Vector3(input.x, 0f, input.y);
 
         moveTarget = moveSpeed * Mathf.Clamp01(dir.magnitude);
         moveDir = dir.normalized;
