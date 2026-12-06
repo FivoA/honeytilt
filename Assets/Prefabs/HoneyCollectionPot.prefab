@@ -112,8 +112,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.4114823, y: 3.9340758, z: 0.4390198}
-  m_Center: {x: -0.23056045, y: -0.94395626, z: -0.013896293}
+  m_Size: {x: 3.0699832, y: 1.1925694, z: 0.4390198}
+  m_Center: {x: -0.05981064, y: 0.42679703, z: -0.013896393}
 --- !u!114 &7466011733461428544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,6 +175,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3332176690736217701}
   - component: {fileID: 5135405233255857749}
+  - component: {fileID: 4254984309456334453}
   m_Layer: 0
   m_Name: Honeypot1
   m_TagString: Untagged
@@ -256,3 +257,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!65 &4254984309456334453
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7836536621837151962}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.8652198, y: 2.9688709, z: 0.20000005}
+  m_Center: {x: 0.029456139, y: -1.3297813, z: 0.000000099076416}
