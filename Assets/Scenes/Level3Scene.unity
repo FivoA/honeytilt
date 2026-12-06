@@ -511,7 +511,7 @@ MonoBehaviour:
   renderLiveDroplets: 0
   settleTime: 1.5
   _controllerStateBuffer: {fileID: 1107294851}
-  playerId: 2
+  playerId: 1
   collisionRadius: 0.1
 --- !u!1 &150973001
 GameObject:
@@ -6991,7 +6991,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 23.35
   m_fontSizeBase: 5
   m_fontWeight: 400
   m_enableAutoSizing: 1
