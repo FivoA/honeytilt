@@ -9,7 +9,7 @@ public class GameOverButtons : MonoBehaviour
     public void LoadScene(string sceneName)
     {
         Time.timeScale = 1f;
-        if (sceneName != "MainMenu")
+        if (sceneName == "MainMenu")
         {
             _controllerStateBuffer.DisconnectControllers();
         }
