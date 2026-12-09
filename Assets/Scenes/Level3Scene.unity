@@ -5567,14 +5567,14 @@ PrefabInstance:
     - target: {fileID: 7466011733461428544, guid: c3722421911a3425aa95e6b176defd74, type: 3}
       propertyPath: honey
       value: 
-      objectReference: {fileID: 1952536517}
+      objectReference: {fileID: 128168653}
     - target: {fileID: 7466011733461428544, guid: c3722421911a3425aa95e6b176defd74, type: 3}
       propertyPath: required
       value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 7466011733461428544, guid: c3722421911a3425aa95e6b176defd74, type: 3}
       propertyPath: potOfPlayerID
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6891,7 +6891,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   endPoint: {fileID: 792957949}
-  gameDuration: 60
+  gameDuration: 80
   onMovementFinished:
     m_PersistentCalls:
       m_Calls:
@@ -6991,7 +6991,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
+  m_fontSize: 19.95
   m_fontSizeBase: 5
   m_fontWeight: 400
   m_enableAutoSizing: 1
