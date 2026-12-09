@@ -4168,6 +4168,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleInput
   honey: {fileID: 1952536517}
+  keys: 1
+  bothInSingleplayer: 1
 --- !u!4 &316772969
 Transform:
   m_ObjectHideFlags: 0
@@ -4196,6 +4198,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleInput
   honey: {fileID: 332140094}
+  keys: 0
+  bothInSingleplayer: 1
 --- !u!1 &332140093
 GameObject:
   m_ObjectHideFlags: 0
@@ -6313,7 +6317,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
+  m_fontSize: 19.95
   m_fontSizeBase: 5
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7120,6 +7124,7 @@ GameObject:
   - component: {fileID: 1609405045}
   - component: {fileID: 1609405044}
   - component: {fileID: 1609405046}
+  - component: {fileID: 1609405047}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -7178,7 +7183,23 @@ MonoBehaviour:
   blurFadeTime: 0.5
   freezeGameOnWin: 1
   isTutorialLevel: 1
-  isMultiplayer: 0
+  player2HoneyText: {fileID: 175433486}
+--- !u!114 &1609405047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1609405043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 021057662ccf7477d873d6d11ec221a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SplitScreenManager
+  player1Camera: {fileID: 1813076427}
+  player2Camera: {fileID: 2041650764}
+  player2Objects:
+  - {fileID: 1011783872}
 --- !u!1 &1787709533
 GameObject:
   m_ObjectHideFlags: 0
