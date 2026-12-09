@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -16,21 +16,42 @@ public class GameManager : MonoBehaviour
 
     [Header("Win screen")]
     [SerializeField] private GameObject winPanel;
+    [SerializeField] private GameObject tutorialPanel;
+    [SerializeField] private TMP_Text tutorialText;
     [SerializeField] private Image player1Image; 
     [SerializeField] private Image player2Image; 
     [SerializeField] private Sprite winSprite;
     [SerializeField] private Sprite loseSprite;
     [SerializeField] private float blurFadeTime = 0.5f;
     [SerializeField] private bool freezeGameOnWin = true;
+    [SerializeField] private bool isTutorialLevel = false;
+    [SerializeField] private bool isMultiplayer = false;
 
     private void Awake()
     {
-        Time.timeScale = 1f;
+        if(!isTutorialLevel)
+            Time.timeScale = 1f;
+        else
+            Time.timeScale = 0f;
     }
 
     void Start()
     {
         if (winPanel) winPanel.SetActive(false);
+        if (tutorialPanel && isTutorialLevel)
+        {
+            tutorialPanel.SetActive(true);
+            if (isMultiplayer)
+            {
+                if(tutorialText)
+                    tutorialText.text = "<size=150%><b>MULTIPLAYER</b></size>\n\n<size=120%><b>YOU ARE THE HONEY!</b></size>\n<b>Player 1</b>: Use WASD to move\n<b>Player 2</b>: Use arrow keys to move\n<b>AVOID THE OBSTACLES!</b>\nFind your way to the honey pot!";
+            }
+        }
+        else
+        {
+            Debug.Log("Tutorial panel is missing!");
+            Time.timeScale = 1f;
+        }
     }
 
 
