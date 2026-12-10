@@ -10,11 +10,15 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     
-    public enum Result { Player1, Player2, Tie }
+    public enum Result { Player1, Player2, Tie, Nobody }
     
     [SerializeField] private HoneyPot player1HoneyPot;
     [SerializeField] private HoneyPot player2HoneyPot;
 
+    [SerializeField] private HoneySimulation player1Honey;
+    [SerializeField] private HoneySimulation player2Honey;
+    
+    
     [Header("Win screen")]
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject tutorialPanel;
@@ -66,7 +70,28 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (gameOver) return;
+        
+        bool p1Out = player1Honey && player1Honey.IsEmpty;
+        bool p2Out = !GameSettings.IsMultiplayer || (player2Honey && player2Honey.IsEmpty);
+ 
+        if (p1Out && p2Out) OutOfHoney();
 
+    }
+    private void OutOfHoney()
+    {
+        if (!GameSettings.IsMultiplayer)
+        {
+            EndGame(Collected(player1HoneyPot) > 0 ? Result.Player1 : Result.Nobody);
+            return;
+        }
+ 
+        CheckWinner();
+    }
+    private static int Collected(HoneyPot pot) => pot ? pot.Collected : 0;
+    
     public void CheckWinner()
     {
         if (gameOver) return;

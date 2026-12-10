@@ -84,6 +84,9 @@ public class HoneySimulation : MonoBehaviour
     readonly List<int> clump = new();
     float nextDrop = -1f;
     
+    
+    public bool IsEmpty => live == 0;
+    
     public void Move(Vector2 input)
     {
         if (Time.timeSinceLevelLoad < settleTime) { moveTarget = 0f; return; }
@@ -354,6 +357,8 @@ public class HoneySimulation : MonoBehaviour
         var rend = t.GetComponent<Renderer>();
         rend.enabled = true;
         if (trailMaterial) rend.sharedMaterial = trailMaterial;
+        
+        t.GetComponent<Collider>().enabled = false; // splats no longer trigger the terrain or the pot
     }
  
     void Swap(int a, int b)
@@ -377,6 +382,18 @@ public class HoneySimulation : MonoBehaviour
         }
         return false;
     }
+    
+    public bool DropDroplet(Transform droplet)
+    {
+        for (int i = 0; i < live; i++)
+        {
+            if (drops[i] != droplet) continue;
+            Pin(i, pos[i]);
+            return true;
+        }
+        return false;
+    }
+    
     Vector3 Center()
     {
         Vector3 sum = Vector3.zero;

@@ -7173,6 +7173,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   player1HoneyPot: {fileID: 450771479}
   player2HoneyPot: {fileID: 597002976}
+  player1Honey: {fileID: 332140094}
+  player2Honey: {fileID: 1952536517}
   winPanel: {fileID: 380659238}
   tutorialPanel: {fileID: 2057011782}
   tutorialText: {fileID: 260097740}

@@ -4365,6 +4365,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HoneyBear
       objectReference: {fileID: 0}
+    - target: {fileID: 6636632994407036471, guid: c3de55660fc574b47b3ed11cb28c9391, type: 3}
+      propertyPath: honey
+      value: 
+      objectReference: {fileID: 1952536517}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4489,6 +4493,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HoneyBear
       objectReference: {fileID: 0}
+    - target: {fileID: 6636632994407036471, guid: c3de55660fc574b47b3ed11cb28c9391, type: 3}
+      propertyPath: honey
+      value: 
+      objectReference: {fileID: 332140094}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4789,6 +4797,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   player1HoneyPot: {fileID: 450771479}
   player2HoneyPot: {fileID: 597002976}
+  player1Honey: {fileID: 332140094}
+  player2Honey: {fileID: 1952536517}
   winPanel: {fileID: 380659238}
   tutorialPanel: {fileID: 0}
   tutorialText: {fileID: 0}

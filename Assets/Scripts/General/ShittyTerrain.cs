@@ -5,12 +5,14 @@ public class ShittyTerrain : MonoBehaviour
 {
     [SerializeField] private HoneySimulation honey;
 
-    [SerializeField] private float decreaseSpeedBy = 0.01f;
-    [SerializeField] private float decreaseAccelerationBy = 0.05f;
-    
+    [Tooltip("Chance per second that each droplet touching this terrain is left behind")]
+    [SerializeField] private float dropChancePerSecond = 0.5f;
     void OnTriggerEnter(Collider other)
     {
         if (other.transform.parent != honey.transform) return;
-        honey.ChangeSpeed(decreaseSpeedBy);
+        
+        if (Random.value > dropChancePerSecond * Time.fixedDeltaTime) return;
+ 
+        if (honey) honey.DropDroplet(other.transform);    
     }
 }
